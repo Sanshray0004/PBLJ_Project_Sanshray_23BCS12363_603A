@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Quiz Application</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e0f7fa, #80deea);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            width: 400px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .container:hover {
+            transform: scale(1.02);
+        }
+        h1 {
+            color: #00796b;
+            font-size: 26px;
+            margin-bottom: 20px;
+        }
+        p {
+            color: #555;
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #00796b;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .btn:hover {
+            background: #004d40;
+        }
+        footer {
+            font-size: 13px;
+            color: #777;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Welcome to Online Quiz App</h1>
+    <p>Choose your role to continue</p>
+
+    <a href="/admin/quizzes" class="btn">👨‍🏫 I am a Teacher</a>
+    <a href="/student/quizzes" class="btn">🎓 I am a Student</a>
+
+    <footer>© 2025 Online Quiz App | Built with ❤️ using Spring Boot</footer>
+</div>
+
+</body>
+</html>

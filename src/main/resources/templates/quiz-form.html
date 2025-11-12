@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Quiz</title>
+</head>
+<body>
+<h2>Add New Quiz</h2>
+<form th:action="@{/quiz/save}" method="post" th:object="${quiz}">
+    <label>Title:</label>
+    <input type="text" th:field="*{title}" required><br>
+    <label>Subject:</label>
+    <input type="text" th:field="*{subject}" required><br>
+    <label>Difficulty:</label>
+    <select th:field="*{difficulty}">
+        <option value="Easy">Easy</option>
+        <option value="Medium">Medium</option>
+        <option value="Hard">Hard</option>
+    </select><br><br>
+    <button type="submit">Save</button>
+</form>
+</body>
+</html>

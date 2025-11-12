@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Take Quiz</title>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #74ABE2, #5563DE);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .quiz-container {
+            background: white;
+            width: 550px;
+            border-radius: 15px;
+            padding: 30px 40px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .timer {
+            font-size: 18px;
+            color: #e63946;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .question {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .question p {
+            font-size: 18px;
+            color: #333;
+        }
+
+        .options label {
+            display: block;
+            margin: 8px 0;
+            background: #f7f7f7;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 1px solid #ddd;
+            transition: all 0.2s;
+        }
+
+        .options label:hover {
+            background: #e9f0ff;
+            border-color: #007bff;
+        }
+
+        .btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h2 th:text="'Quiz: ' + ${quiz.title}"></h2>
+    <div class="timer">⏱ Time Left: <span id="time">30</span> sec</div>
+
+    <form id="quizForm" th:action="@{/student/submit}" method="post">
+        <input type="hidden" th:name="quizId" th:value="${quiz.id}" />
+
+        <label><b>Enter Your Name:</b></label>
+        <input type="text" name="studentName" placeholder="Your Name" required>
+
+        <div th:each="q, iterStat : ${questions}" 
+             th:classappend="${iterStat.index == 0} ? '' : 'hidden'" 
+             class="question">
+            <p><b th:text="'Q' + (${iterStat.index}+1) + '. ' + ${q.questionText}"></b></p>
+            <div class="options">
+                <label><input type="radio" th:name="'question_' + ${q.id}" th:value="${q.optionA}"/> <span th:text="${q.optionA}"></span></label>
+                <label><input type="radio" th:name="'question_' + ${q.id}" th:value="${q.optionB}"/> <span th:text="${q.optionB}"></span></label>
+                <label><input type="radio" th:name="'question_' + ${q.id}" th:value="${q.optionC}"/> <span th:text="${q.optionC}"></span></label>
+                <label><input type="radio" th:name="'question_' + ${q.id}" th:value="${q.optionD}"/> <span th:text="${q.optionD}"></span></label>
+            </div>
+        </div>
+
+        <button type="button" class="btn" id="nextBtn">Next</button>
+        <button type="submit" class="btn hidden" id="submitBtn">Submit Quiz</button>
+    </form>
+</div>
+
+<script>
+    const questions = document.querySelectorAll('.question');
+    const timeEl = document.getElementById('time');
+    const nextBtn = document.getElementById('nextBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const form = document.getElementById('quizForm');
+    let current = 0;
+    let timeLeft = 30;
+    let timer;
+
+    function startTimer() {
+        timeEl.textContent = timeLeft;
+        timer = setInterval(() => {
+            timeLeft--;
+            timeEl.textContent = timeLeft;
+            if (timeLeft <= 0) {
+                nextQuestion();
+            }
+        }, 1000);
+    }
+
+    function nextQuestion() {
+        clearInterval(timer);
+        if (current < questions.length - 1) {
+            questions[current].classList.add('hidden');
+            current++;
+            questions[current].classList.remove('hidden');
+            timeLeft = 30;
+            startTimer();
+        } else {
+            form.submit();
+        }
+    }
+
+    nextBtn.addEventListener('click', nextQuestion);
+    form.addEventListener('submit', () => clearInterval(timer));
+
+    startTimer();
+</script>
+
+</body>
+</html>

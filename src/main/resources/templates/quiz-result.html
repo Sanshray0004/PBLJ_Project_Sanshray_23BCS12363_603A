@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Quiz Result</title>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #43cea2, #185a9d);
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .result-container {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 15px;
+            width: 700px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #f7f9fc;
+        }
+
+        .correct {
+            border-left: 6px solid #28a745;
+        }
+
+        .wrong {
+            border-left: 6px solid #dc3545;
+        }
+
+        .answer {
+            margin-top: 8px;
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            text-decoration: none;
+            color: white;
+            background: #007bff;
+            padding: 10px 18px;
+            border-radius: 8px;
+        }
+
+        .back-btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="result-container">
+    <h2>Quiz Results for <span th:text="${studentName}"></span></h2>
+    <p><b>Score:</b> <span th:text="${score}"></span> / <span th:text="${total}"></span></p>
+    <hr>
+
+    <div th:each="result : ${results}">
+        <div th:class="'question ' + (${result.correct} ? 'correct' : 'wrong')">
+            <p><b th:text="${result.questionText}"></b></p>
+            <div class="answer">
+                <p>Your answer: <span th:text="${result.givenAnswer}"></span></p>
+                <p>Correct answer: <span th:text="${result.correctAnswer}"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <a href="/" class="back-btn">🏠 Back to Home</a>
+</div>
+
+</body>
+</html>
